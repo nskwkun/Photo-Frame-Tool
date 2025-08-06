@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Frame Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div class="logo-section">
+        <canvas id="threejs-text" width="300" height="150"></canvas>
+    </div>
+    
+    <div class="container">
+        <h1>Frame</h1>
+        
+        <div class="main-content">
+            <div class="preview-section">
+                <canvas id="canvas" style="display: none;"></canvas>
+                <div id="preview" class="preview-area">
+                    <p>Select photo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="control-window">
+        <div class="control-window-header">
+            <span class="control-window-title">Control</span>
+        </div>
+        
+        <div class="upload-section">
+            <div class="control-group">
+                <label class="toggle-container">
+                    <input type="checkbox" id="dualModeToggle">
+                    <span class="toggle-slider"></span>
+                    <span class="toggle-label">2-in-1</span>
+                </label>
+            </div>
+            
+            <div id="singleUpload">
+                <input type="file" id="imageInput" accept="image/*">
+                <label for="imageInput" class="upload-btn">Select Photo</label>
+            </div>
+            
+            <div id="dualUpload" style="display: none;">
+                <input type="file" id="imageInput1" accept="image/*">
+                <input type="file" id="imageInput2" accept="image/*">
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="frameColor">Frame Color:</label>
+                <input type="color" id="frameColor" value="#ffffff">
+                <div class="color-palette">
+                    <button class="color-btn" id="colorBtn1" style="background-color: #ff6b6b;"></button>
+                    <button class="color-btn" id="colorBtn2" style="background-color: #4ecdc4;"></button>
+                    <button class="color-btn" id="colorBtn3" style="background-color: #45b7d1;"></button>
+                    <button class="color-btn" id="colorBtn4" style="background-color: #f9ca24;"></button>
+                </div>
+                <button id="regenerateColors" class="regenerate-btn">🎲</button>
+            </div>
+            <div id="singleFrameWidth">
+                <div class="control-group">
+                    <label for="frameWidth">Frame Width:</label>
+                    <input type="range" id="frameWidth" min="5" max="50" value="20">
+                    <span id="frameWidthValue">20px</span>
+                </div>
+            </div>
+            
+            <div id="spacingControls" style="display: none;">
+                <div class="control-group">
+                    <label for="imageGap">Image Gap:</label>
+                    <input type="range" id="imageGap" min="0" max="100" value="20">
+                    <span id="imageGapValue">20px</span>
+                </div>
+                <div class="control-group">
+                    <label for="marginSize">Margin:</label>
+                    <input type="range" id="marginSize" min="0" max="100" value="20">
+                    <span id="marginSizeValue">20px</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="download-section" style="display: none;">
+            <button id="downloadBtn" class="download-btn">Download Framed Photo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
